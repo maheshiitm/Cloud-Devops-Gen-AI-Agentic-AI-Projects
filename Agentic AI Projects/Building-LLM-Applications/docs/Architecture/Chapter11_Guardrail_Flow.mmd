@@ -1,0 +1,13 @@
+flowchart TD
+    Q[HumanMessage] --> C[Structured guardrail classifier]
+    C -->|is_travel = false| F[Refusal message]
+    C -->|classifier exception| X[Safe retry / refusal message]
+    F --> R[guardrail_refusal node]
+    X --> R
+    R --> END((END))
+    C -->|is_travel = true| ROUTE[Structured router]
+    ROUTE -->|travel| TA[travel_info_agent]
+    ROUTE -->|accommodation| AA[accommodation_booking_agent]
+    TA --> END2((END))
+    AA --> END2
+    

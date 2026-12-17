@@ -1,0 +1,11 @@
+flowchart LR
+    AG[main_07_01.py<br/>LangGraph ReAct travel agent] <-->|tool discovery / call| C[MultiServerMCPClient]
+    C <-->|Streamable HTTP<br/>127.0.0.1:8020/accu-mcp-server| S[FastMCP server]
+    S --> TOOL[get_weather_conditions(location)]
+    TOOL --> API[AccuWeather REST API<br/>city lookup + current conditions]
+    API --> TOOL
+    TOOL --> S
+    S --> C
+    C --> AG
+    TEST[mcp/test_accuweather_mcp.py] -->|list_tools / call_tool| S
+    

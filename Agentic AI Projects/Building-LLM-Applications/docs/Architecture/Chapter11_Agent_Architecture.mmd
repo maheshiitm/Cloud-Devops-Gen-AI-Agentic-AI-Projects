@@ -1,0 +1,17 @@
+flowchart TB
+    U[User query / CLI] --> G[Guardrail classifier<br/>Pydantic: is_travel + reason]
+    G -->|out of scope or classifier error| R[Guardrail refusal node]
+    R --> E((END))
+    G -->|Cornwall travel request| RT[Router classifier<br/>AgentTypeOutput]
+    RT -->|travel / attractions / transport| T[Travel information agent]
+    RT -->|hotel / B&B / room prices| A[Accommodation booking agent]
+    T --> TR[Chroma retriever<br/>WikiVoyage passages, k=4]
+    T --> W[Mock weather tool]
+    A --> DB[SQLite hotel DB + SQLDatabaseToolkit]
+    A --> B[Mock B&B availability tool]
+    TR --> O[Final answer]
+    W --> O
+    DB --> O
+    B --> O
+    O --> E
+    
