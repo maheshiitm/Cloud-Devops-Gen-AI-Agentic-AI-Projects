@@ -66,3 +66,16 @@ Cloud | DevOps | AI | Agentic AI | Technical Program Management
 ## GitHub Portfolio
 
 [Cloud DevOps GenAI Agentic AI Projects](https://github.com/maheshiitm/Cloud-Devops-Gen-AI-Agentic-AI-Projects)
+
+## Project Documentation
+
+For presentations, architecture diagrams and implementation evidence, see:
+
+[Complete Project Documentation](docs/README.md)
+
+### Project Presentations
+- [AI Agents – 100-Slide Walkthrough](docs/Presentations/Mahesh_Zade_AI_Agents_100_Slide_Project_Walkthrough.pptx)
+- [Chapter 9 – Question Transformations](docs/Presentations/Chapter9_Question_Transformations_Mahesh_Zade.pptx)
+
+### Architecture
+- [LangGraph Travel Agent Architecture](docs/Architecture/travel_info_agent_graph_mermaid.png)
