@@ -1,0 +1,21 @@
+{
+  "name": "CloudAI Innovation Studio",
+  "colors": {
+    "primary": "#123B72",
+    "accent": "#00B4D8",
+    "background": "#F4F8FC",
+    "surface": "#FFFFFF",
+    "text": "#172B4D",
+    "muted": "#667085"
+  },
+  "fonts": {
+    "heading": "Montserrat",
+    "body": "Open Sans"
+  },
+  "formats": {
+    "social-card": [1200, 630],
+    "square": [1080, 1080],
+    "story": [1080, 1920],
+    "slide": [1920, 1080]
+  }
+}
