@@ -1,26 +1,30 @@
-# Managed Agents Identity — LangChain Academy
+# Managed Agents Identity
 
-**Author:** Mahesh Zade  
-**Workspace:** `D:\Langchain\lca-managed-agents`
+## LangChain Academy - Managed Agents
 
-Learning project covering identity configuration for LangChain Managed Agents:
-- LangSmith API key identity
-- Supabase identity
-- JWT provider identity (Auth0, Okta, Clerk, etc.)
-- Your own backend identity
+This project demonstrates identity configuration for managed agents using the Managed Agents framework.
 
-Identity authenticates the caller (“who are you?”); connections handle authorization (“what can you access?”). See [Implementation Guide](docs/Identity_Implementation.md) for code examples, request headers, security notes, privacy, and validation steps.
+## Objective
 
-## Existing workspace files
-- `identity.py` — active configuration; currently LangSmith API key identity
-- `identity_backup.py` — backup of original configuration
-- `identity_examples.py` — learning examples (provider options are commented templates)
+Configure agent identity and authentication so API requests use a LangSmith API key and users in Studio and Slack can be recognized as themselves.
 
-## Syntax validation
-```powershell
-python -m py_compile identity_examples.py
-```
-This validates syntax only, not provider credentials or deployment.
+## Implementation
+
+The identity configuration is implemented in src/identity.py.
+
+    from managed_deepagents import auth, define_identity
+    identity = define_identity(auth=auth.langsmith_api_key())
+
+## Requirements
+
+- Python environment
+- Managed Agents dependencies
+- LangSmith API key configured securely
 
 ## Security
-Never commit `.env`, API keys, access tokens, or ingress secrets. Keep server secrets out of frontend/browser code.
+
+Never commit API keys, tokens, or .env files to GitHub.
+
+## Learning Outcome
+
+Understanding managed agent identity, authentication configuration, and user-specific connections.
